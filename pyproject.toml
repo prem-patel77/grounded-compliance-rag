@@ -1,0 +1,27 @@
+[project]
+name = "grounded-compliance-rag"
+version = "0.1.0"
+description = "Compliance copilot for Canadian banking: hybrid-search RAG with pinpoint citations, role-based retrieval and PII redaction"
+readme = "README.md"
+authors = [
+    { name = "Prem", email = "159746938+prem-patel77@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "requests>=2.32",
+    "rank-bm25>=0.2.2",
+    "pypdf>=5.0.0",
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.scripts]
+copilot-ingest = "compliance_copilot.ingest:main"
+copilot = "compliance_copilot.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/compliance_copilot"]

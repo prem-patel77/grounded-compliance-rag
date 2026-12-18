@@ -1,0 +1,20 @@
+{
+  "osfi_e23.pdf": {
+    "doc_id": "OSFI E-23",
+    "title": "Guideline E-23 - Model Risk Management",
+    "version": "CHECK-CURRENT-EFFECTIVE-DATE",
+    "clearance": "public"
+  },
+  "fintrac_guidance.html": {
+    "doc_id": "FINTRAC Guidance",
+    "title": "FINTRAC guidance (replace with the page you saved)",
+    "version": "saved-2026-12",
+    "clearance": "public"
+  },
+  "synthetic_internal_policy.md": {
+    "doc_id": "SYN-INT-001",
+    "title": "Synthetic internal policy (demo of RBAC)",
+    "version": "1",
+    "clearance": "compliance-only"
+  }
+}
