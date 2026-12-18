@@ -1,14 +1,51 @@
 {
   "osfi_e23.pdf": {
     "doc_id": "OSFI E-23",
-    "title": "Guideline E-23 - Model Risk Management",
-    "version": "CHECK-CURRENT-EFFECTIVE-DATE",
+    "title": "Guideline E-23 - Model Risk Management (2027)",
+    "version": "2027, effective 2027-05-01",
+    "published": "2025-09-11",
+    "effective_date": "2027-05-01",
+    "source_url": "https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/guideline-e-23-model-risk-management-2027",
+    "pdf_url": "https://www.osfi-bsif.gc.ca/en/print/pdf/node/1893",
+    "retrieved": "2026-12-18",
+    "note": "Pinned to the revised 2027 guideline (future effective date). It supersedes the 2017 'Enterprise-Wide Model Risk Management for Deposit-Taking Institutions' E-23, which remains in force until 2027-05-01 and is NOT included.",
     "clearance": "public"
   },
-  "fintrac_guidance.html": {
-    "doc_id": "FINTRAC Guidance",
-    "title": "FINTRAC guidance (replace with the page you saved)",
-    "version": "saved-2026-12",
+  "fintrac_compliance_program.html": {
+    "doc_id": "FINTRAC Compliance Program",
+    "title": "Compliance program requirements (FINTRAC)",
+    "version": "2024-10-11",
+    "first_issued": "2017-11-20",
+    "source_url": "https://fintrac-canafe.canada.ca/guidance-directives/compliance-conformite/Guide4/4-eng",
+    "retrieved": "2026-12-18",
+    "note": "Version = the page's 'Date Modified' as served on the retrieval date.",
+    "clearance": "public"
+  },
+  "fintrac_risk_assessment.html": {
+    "doc_id": "FINTRAC Risk Assessment",
+    "title": "Risk assessment guidance (FINTRAC)",
+    "version": "2021-01-04",
+    "first_issued": "2015-05-30",
+    "source_url": "https://fintrac-canafe.canada.ca/guidance-directives/compliance-conformite/rba/rba-eng",
+    "retrieved": "2026-12-18",
+    "clearance": "public"
+  },
+  "fintrac_str.html": {
+    "doc_id": "FINTRAC STR",
+    "title": "Reporting suspicious transactions to FINTRAC",
+    "version": "2025-05-22",
+    "first_issued": "2024-04-08",
+    "source_url": "https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/str-dod/str-dod-eng",
+    "retrieved": "2026-12-18",
+    "clearance": "public"
+  },
+  "fintrac_lctr.html": {
+    "doc_id": "FINTRAC LCTR",
+    "title": "Reporting large cash transactions to FINTRAC",
+    "version": "2024-01-19",
+    "first_issued": "2023-10-23",
+    "source_url": "https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/lctr-doie/lctr-doie-eng",
+    "retrieved": "2026-12-18",
     "clearance": "public"
   },
   "synthetic_internal_policy.md": {
