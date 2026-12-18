@@ -12,3 +12,4 @@ wheels/
 # Copilot artifacts
 data/index/
 audit.log
+eval/.cache/

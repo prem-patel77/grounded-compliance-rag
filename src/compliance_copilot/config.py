@@ -15,8 +15,9 @@ ROLES = {"customer-service": 0, "analyst": 1, "compliance-officer": 2}
 
 TOP_K = 5
 RRF_K = 60
-# Refuse when the best cosine over the role's readable chunks is below this. Calibrated on real scores
-# (nomic-embed-text with search_query/search_document prefixes): on-topic top-1 cosine 0.705-0.894 (12 questions),
-# off-topic 0.487-0.664 (10 questions, incl. banking-adjacent ones). 0.68 sits in the 0.664-0.705 gap; the gap is
-# narrow, so the LLM's INSUFFICIENT_EVIDENCE / must-cite check is a required second line of defence.
-MIN_VECTOR_SCORE = 0.68
+# Refuse when the best cosine over the role's readable chunks is below this. Tuned on the DEV split of
+# eval/golden.jsonl only (python eval/run_eval.py --tune): dev answerable top-1 cosine 0.702-0.908, dev off-topic
+# 0.533-0.605, any value in [0.605, 0.700] separates them; 0.65 is the midpoint. The margin is narrow (and the
+# earlier smoke test saw a banking-adjacent off-topic question at 0.664), so the LLM's INSUFFICIENT_EVIDENCE /
+# must-cite check remains a required second line of defence.
+MIN_VECTOR_SCORE = 0.65
