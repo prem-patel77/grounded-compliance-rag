@@ -4,7 +4,9 @@ import requests
 from .config import CHAT_MODEL, EMBED_MODEL, OLLAMA
 
 
-def embed(texts: list[str], batch: int = 32) -> np.ndarray:
+def embed(texts: list[str], batch: int = 32, kind: str = "document") -> np.ndarray:
+    """nomic-embed-text expects a task prefix: search_document: for chunks, search_query: for queries."""
+    texts = [f"search_{kind}: {t}" for t in texts]
     out = []
     for i in range(0, len(texts), batch):
         r = requests.post(f"{OLLAMA}/api/embed",

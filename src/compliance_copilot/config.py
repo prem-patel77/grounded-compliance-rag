@@ -15,4 +15,8 @@ ROLES = {"customer-service": 0, "analyst": 1, "compliance-officer": 2}
 
 TOP_K = 5
 RRF_K = 60
-MIN_VECTOR_SCORE = 0.45   # below this cosine score, refuse instead of answering
+# Refuse when the best cosine over the role's readable chunks is below this. Calibrated on real scores
+# (nomic-embed-text with search_query/search_document prefixes): on-topic top-1 cosine 0.705-0.894 (12 questions),
+# off-topic 0.487-0.664 (10 questions, incl. banking-adjacent ones). 0.68 sits in the 0.664-0.705 gap; the gap is
+# narrow, so the LLM's INSUFFICIENT_EVIDENCE / must-cite check is a required second line of defence.
+MIN_VECTOR_SCORE = 0.68

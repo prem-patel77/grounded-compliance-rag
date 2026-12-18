@@ -3,7 +3,7 @@ import re
 
 _PATTERNS = [
     ("EMAIL", re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")),
-    ("PHONE", re.compile(r"\b(?:\+?1[ -.]?)?\(?\d{3}\)?[ -.]?\d{3}[ -.]?\d{4}\b")),
+    ("PHONE", re.compile(r"\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b")),
     ("CARD", re.compile(r"\b(?:\d[ -]?){13,16}\b")),
     ("SIN", re.compile(r"\b\d{3}[ -]?\d{3}[ -]?\d{3}\b")),
     ("ACCOUNT", re.compile(r"\b(?:acct|account)[ #:]*\d{5,12}\b", re.I)),

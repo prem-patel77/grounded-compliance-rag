@@ -25,8 +25,9 @@ Answer:"""
 
 def answer(index: Index, question: str, role: str, mode: str = "hybrid") -> dict:
     clean_q, pii = scrub(question)
-    hits = index.search(clean_q, role, mode=mode)
-    best_cos = max((h[1]["cosine"] for h in hits), default=0.0)
+    # redaction placeholders like [SIN] are noise (and match BM25 tokens), so search without them
+    hits = index.search(re.sub(r"\[[A-Z]+\]", " ", clean_q), role, mode=mode)
+    best_cos = max((h[1]["top_cosine"] for h in hits), default=0.0)
     if not hits or best_cos < config.MIN_VECTOR_SCORE:
         result = {"answer": REFUSAL, "citations": [], "refused": True}
     else:

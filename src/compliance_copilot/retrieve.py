@@ -26,7 +26,7 @@ class Index:
         if len(ok) == 0:
             return []
         bm = self.bm25.get_scores(_tok(query))[ok]
-        q = embed([query])[0]
+        q = embed([query], kind="query")[0]
         cos = self.vecs[ok] @ (q / np.linalg.norm(q))
         rank_bm = {int(i): r for r, i in enumerate(np.argsort(-bm))}
         rank_vec = {int(i): r for r, i in enumerate(np.argsort(-cos))}
@@ -38,6 +38,8 @@ class Index:
             if mode in ("vector", "hybrid"):
                 s += 1 / (config.RRF_K + rank_vec[i])
             fused[i] = s
-        top = sorted(fused, key=fused.get, reverse=True)[:k]
+        top = [i for i in sorted(fused, key=fused.get, reverse=True)[:k] if fused[i] > 0]
+        best = float(cos.max())   # best cosine over everything this role may read (mode-independent gate input)
         return [(self.chunks[int(ok[i])],
-                 {"rrf": fused[i], "cosine": float(cos[i]), "bm25": float(bm[i])}) for i in top]
+                 {"rrf": fused[i], "cosine": float(cos[i]), "bm25": float(bm[i]), "top_cosine": best})
+                for i in top]
