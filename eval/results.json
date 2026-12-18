@@ -1,199 +1,228 @@
 {
- "threshold": 0.65,
+ "threshold": 0.693,
+ "systems": [
+  "bm25",
+  "vector",
+  "hybrid"
+ ],
  "retrieval": {
   "bm25|dev|keyword": {
    "n": 8,
    "mrr": 0.90625,
-   "hit@1": 0.875,
-   "hit@5": 1.0,
-   "hit@10": 1.0
+   "hit@1": 7,
+   "hit@5": 8,
+   "hit@10": 8
   },
   "bm25|dev|paraphrase": {
    "n": 7,
    "mrr": 0.5321428571428571,
-   "hit@1": 0.42857142857142855,
-   "hit@5": 0.5714285714285714,
-   "hit@10": 0.8571428571428571
+   "hit@1": 3,
+   "hit@5": 4,
+   "hit@10": 6
   },
   "bm25|dev|all": {
    "n": 15,
    "mrr": 0.7316666666666667,
-   "hit@1": 0.6666666666666666,
-   "hit@5": 0.8,
-   "hit@10": 0.9333333333333333
+   "hit@1": 10,
+   "hit@5": 12,
+   "hit@10": 14
   },
   "bm25|test|keyword": {
    "n": 7,
    "mrr": 0.8035714285714286,
-   "hit@1": 0.7142857142857143,
-   "hit@5": 0.8571428571428571,
-   "hit@10": 1.0
+   "hit@1": 5,
+   "hit@5": 6,
+   "hit@10": 7
   },
   "bm25|test|paraphrase": {
    "n": 8,
    "mrr": 0.45729166666666665,
-   "hit@1": 0.375,
-   "hit@5": 0.625,
-   "hit@10": 0.75
+   "hit@1": 3,
+   "hit@5": 5,
+   "hit@10": 6
   },
   "bm25|test|all": {
    "n": 15,
    "mrr": 0.6188888888888889,
-   "hit@1": 0.5333333333333333,
-   "hit@5": 0.7333333333333333,
-   "hit@10": 0.8666666666666667
+   "hit@1": 8,
+   "hit@5": 11,
+   "hit@10": 13
   },
   "vector|dev|keyword": {
    "n": 8,
    "mrr": 1.0,
-   "hit@1": 1.0,
-   "hit@5": 1.0,
-   "hit@10": 1.0
+   "hit@1": 8,
+   "hit@5": 8,
+   "hit@10": 8
   },
   "vector|dev|paraphrase": {
    "n": 7,
    "mrr": 0.7857142857142857,
-   "hit@1": 0.7142857142857143,
-   "hit@5": 0.8571428571428571,
-   "hit@10": 0.8571428571428571
+   "hit@1": 5,
+   "hit@5": 6,
+   "hit@10": 6
   },
   "vector|dev|all": {
    "n": 15,
    "mrr": 0.9,
-   "hit@1": 0.8666666666666667,
-   "hit@5": 0.9333333333333333,
-   "hit@10": 0.9333333333333333
+   "hit@1": 13,
+   "hit@5": 14,
+   "hit@10": 14
   },
   "vector|test|keyword": {
    "n": 7,
    "mrr": 0.9285714285714286,
-   "hit@1": 0.8571428571428571,
-   "hit@5": 1.0,
-   "hit@10": 1.0
+   "hit@1": 6,
+   "hit@5": 7,
+   "hit@10": 7
   },
   "vector|test|paraphrase": {
    "n": 8,
    "mrr": 0.875,
-   "hit@1": 0.75,
-   "hit@5": 1.0,
-   "hit@10": 1.0
+   "hit@1": 6,
+   "hit@5": 8,
+   "hit@10": 8
   },
   "vector|test|all": {
    "n": 15,
    "mrr": 0.9,
-   "hit@1": 0.8,
-   "hit@5": 1.0,
-   "hit@10": 1.0
+   "hit@1": 12,
+   "hit@5": 15,
+   "hit@10": 15
   },
   "hybrid|dev|keyword": {
    "n": 8,
    "mrr": 0.9166666666666666,
-   "hit@1": 0.875,
-   "hit@5": 1.0,
-   "hit@10": 1.0
+   "hit@1": 7,
+   "hit@5": 8,
+   "hit@10": 8
   },
   "hybrid|dev|paraphrase": {
    "n": 7,
    "mrr": 0.7142857142857143,
-   "hit@1": 0.5714285714285714,
-   "hit@5": 1.0,
-   "hit@10": 1.0
+   "hit@1": 4,
+   "hit@5": 7,
+   "hit@10": 7
   },
   "hybrid|dev|all": {
    "n": 15,
    "mrr": 0.8222222222222223,
-   "hit@1": 0.7333333333333333,
-   "hit@5": 1.0,
-   "hit@10": 1.0
+   "hit@1": 11,
+   "hit@5": 15,
+   "hit@10": 15
   },
   "hybrid|test|keyword": {
    "n": 7,
    "mrr": 0.875,
-   "hit@1": 0.8571428571428571,
-   "hit@5": 0.8571428571428571,
-   "hit@10": 1.0
+   "hit@1": 6,
+   "hit@5": 6,
+   "hit@10": 7
   },
   "hybrid|test|paraphrase": {
    "n": 8,
    "mrr": 0.625,
-   "hit@1": 0.5,
-   "hit@5": 0.75,
-   "hit@10": 0.75
+   "hit@1": 4,
+   "hit@5": 6,
+   "hit@10": 6
   },
   "hybrid|test|all": {
    "n": 15,
    "mrr": 0.7416666666666667,
-   "hit@1": 0.6666666666666666,
-   "hit@5": 0.8,
-   "hit@10": 0.8666666666666667
+   "hit@1": 10,
+   "hit@5": 12,
+   "hit@10": 13
   },
-  "baseline|dev|keyword": {
+  "baseline_strict|dev|keyword": {
+   "n": 8,
+   "mrr": 0.4791666666666667,
+   "hit@1": 3,
+   "hit@5": 5,
+   "hit@10": 6
+  },
+  "baseline_strict|dev|paraphrase": {
+   "n": 7,
+   "mrr": 0.15714285714285717,
+   "hit@1": 1,
+   "hit@5": 1,
+   "hit@10": 2
+  },
+  "baseline_strict|dev|all": {
+   "n": 15,
+   "mrr": 0.3288888888888889,
+   "hit@1": 4,
+   "hit@5": 6,
+   "hit@10": 8
+  },
+  "baseline_strict|test|keyword": {
+   "n": 7,
+   "mrr": 0.25476190476190474,
+   "hit@1": 1,
+   "hit@5": 4,
+   "hit@10": 4
+  },
+  "baseline_strict|test|paraphrase": {
+   "n": 8,
+   "mrr": 0.140625,
+   "hit@1": 1,
+   "hit@5": 1,
+   "hit@10": 2
+  },
+  "baseline_strict|test|all": {
+   "n": 15,
+   "mrr": 0.1938888888888889,
+   "hit@1": 2,
+   "hit@5": 5,
+   "hit@10": 6
+  },
+  "baseline_lenient|dev|keyword": {
    "n": 8,
    "mrr": 0.7708333333333334,
-   "hit@1": 0.625,
-   "hit@5": 1.0,
-   "hit@10": 1.0
+   "hit@1": 5,
+   "hit@5": 8,
+   "hit@10": 8
   },
-  "baseline|dev|paraphrase": {
+  "baseline_lenient|dev|paraphrase": {
    "n": 7,
    "mrr": 0.5142857142857143,
-   "hit@1": 0.42857142857142855,
-   "hit@5": 0.5714285714285714,
-   "hit@10": 0.7142857142857143
+   "hit@1": 3,
+   "hit@5": 4,
+   "hit@10": 5
   },
-  "baseline|dev|all": {
+  "baseline_lenient|dev|all": {
    "n": 15,
    "mrr": 0.6511111111111112,
-   "hit@1": 0.5333333333333333,
-   "hit@5": 0.8,
-   "hit@10": 0.8666666666666667
+   "hit@1": 8,
+   "hit@5": 12,
+   "hit@10": 13
   },
-  "baseline|test|keyword": {
+  "baseline_lenient|test|keyword": {
    "n": 7,
    "mrr": 0.44523809523809527,
-   "hit@1": 0.2857142857142857,
-   "hit@5": 0.7142857142857143,
-   "hit@10": 1.0
+   "hit@1": 2,
+   "hit@5": 5,
+   "hit@10": 7
   },
-  "baseline|test|paraphrase": {
+  "baseline_lenient|test|paraphrase": {
    "n": 8,
    "mrr": 0.515625,
-   "hit@1": 0.375,
-   "hit@5": 0.625,
-   "hit@10": 0.75
+   "hit@1": 3,
+   "hit@5": 5,
+   "hit@10": 6
   },
-  "baseline|test|all": {
+  "baseline_lenient|test|all": {
    "n": 15,
    "mrr": 0.48277777777777775,
-   "hit@1": 0.3333333333333333,
-   "hit@5": 0.6666666666666666,
-   "hit@10": 0.8666666666666667
+   "hit@1": 5,
+   "hit@5": 10,
+   "hit@10": 13
   }
  },
+ "latency": {
+  "bm25": 0.010927249991800636,
+  "vector": 0.007222229999024421,
+  "hybrid": 0.007074203326677283
+ },
  "misses": {
-  "hybrid": [
-   {
-    "id": "t01",
-    "split": "test",
-    "type": "keyword",
-    "question": "What is the definition of a Model in Guideline E-23?",
-    "rank": 8
-   },
-   {
-    "id": "t09",
-    "split": "test",
-    "type": "paraphrase",
-    "question": "What should I do when a client I already reported keeps making questionable transactions?",
-    "rank": null
-   },
-   {
-    "id": "t14",
-    "split": "test",
-    "type": "paraphrase",
-    "question": "When do several smaller cash deposits have to be added together into one reportable event?",
-    "rank": null
-   }
-  ],
   "bm25": [
    {
     "id": "d12",
@@ -253,722 +282,1093 @@
     "question": "In a very small business, who can take on the role of running the anti-money-laundering program?",
     "rank": null
    }
+  ],
+  "hybrid": [
+   {
+    "id": "t01",
+    "split": "test",
+    "type": "keyword",
+    "question": "What is the definition of a Model in Guideline E-23?",
+    "rank": 8
+   },
+   {
+    "id": "t09",
+    "split": "test",
+    "type": "paraphrase",
+    "question": "What should I do when a client I already reported keeps making questionable transactions?",
+    "rank": null
+   },
+   {
+    "id": "t14",
+    "split": "test",
+    "type": "paraphrase",
+    "question": "When do several smaller cash deposits have to be added together into one reportable event?",
+    "rank": null
+   }
   ]
  },
- "e2e": [
-  {
-   "id": "d01",
-   "split": "dev",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "The model inventory contains all models whose inherent risk is determined to be non-negligible to the institution. It is the institution's system of record for storing key information related to models and serves as a basis for management and regulatory reporting. [S3]"
-  },
-  {
-   "id": "d02",
-   "split": "dev",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "A copy of a Large Cash Transaction Report must be kept for at least 5 years from the date the report was created [S1]."
-  },
-  {
-   "id": "d03",
-   "split": "dev",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "When checking the Large Cash Transaction Report threshold, foreign currency cash is converted into Canadian dollars using the exchange rate published by the Bank of Canada in effect at the time of the transaction. If no such exchange rate is published by the Bank of Canada, then the rate established"
-  },
-  {
-   "id": "d04",
-   "split": "dev",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "A two-year effectiveness review is an evaluation that must be conducted every 2 years (at a minimum) to test the effectiveness of the elements of your compliance program (policies and procedures, risk assessment, and ongoing training program and plan). The purpose of an effectiveness review is to de"
-  },
-  {
-   "id": "d05",
-   "split": "dev",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "Model decommission involves the formal retirement of a model from active use. Reasons for decommissioning may include performance issues (such as severe performance failure, repeated monitoring breaches, excessive overrides), business, regulatory, or strategic changes, obsolete data, methodology, or"
-  },
-  {
-   "id": "d06",
-   "split": "dev",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "Inherent risk is the risk of an event or circumstance that exists before any controls or mitigation measures are implemented. Residual risk is the level of risk that remains after controls or mitigation measures have been put in place. [S1]"
-  },
-  {
-   "id": "d07",
-   "split": "dev",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "No, there is no monetary threshold associated with the reporting of a suspicious transaction. [S1]"
-  },
-  {
-   "id": "d08",
-   "split": "dev",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "The model approval decision involves assessing whether the model is suitable to be implemented into production (or continue to be used) based on its intended use, and affirming the assigned model risk rating and residual risk assessment. [S1]"
-  },
-  {
-   "id": "d09",
-   "split": "dev",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "5 years [S1]"
-  },
-  {
-   "id": "d10",
-   "split": "dev",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "No, cheques do not count when working out whether a deposit is a large cash transaction. Cash does not include other forms of funds such as cheques, money orders or other similar negotiable instruments. [S1]"
-  },
-  {
-   "id": "d11",
-   "split": "dev",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "In a very small business, the owner or a designated employee can take on the role of running the anti-money-laundering program, provided they have the necessary knowledge of the business’s functions, structure, and the money laundering, terrorist activity financing, and sanctions evasion risks and v"
-  },
-  {
-   "id": "d12",
-   "split": "dev",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "Yes, a bank can skip filing when big cash deposits are received from another bank because such deposits are exempt under the exceptions to reporting large cash transactions. [S4]"
-  },
-  {
-   "id": "d13",
-   "split": "dev",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "An institution should always log the following details for each of its models: model ID, model name and description of key features and use, model risk rating, model owner, model developer, model origin (for example, internally developed or vendor) [S2]. \n\nAdditionally, for models deemed to have non"
-  },
-  {
-   "id": "d14",
-   "split": "dev",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "You must resubmit the revised report within 20 days of the date in which you made the request for change [S1]."
-  },
-  {
-   "id": "d15",
-   "split": "dev",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "A model rated as riskier should face heavier governance requirements. [S2]"
-  },
-  {
-   "id": "t01",
-   "split": "test",
-   "type": "keyword",
-   "refused": true,
-   "cites_expected": false,
-   "answer": "I can't answer that from the indexed documents available to your role."
-  },
-  {
-   "id": "t02",
-   "split": "test",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "The expected outcomes of effective MRM are: 1. Model risk is well understood and managed across the enterprise. 2. Model risk is managed using a risk-based approach. 3. Model governance covers the entire model lifecycle. [S1]"
-  },
-  {
-   "id": "t03",
-   "split": "test",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "The requirements for compliance policies and procedures include: appointing a compliance officer, developing and applying written compliance policies and procedures that are kept up to date and approved by a senior officer, conducting a risk assessment of the business to assess and document the risk"
-  },
-  {
-   "id": "t04",
-   "split": "test",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "Enhanced measures are the additional controls and processes that you have put in place to manage and reduce the risks associated with your high-risk clients and business areas. As part of your compliance program, you must develop and apply written policies and procedures for the enhanced measures th"
-  },
-  {
-   "id": "t05",
-   "split": "test",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "Risk tolerance in the RBA cycle is the level of risk exposure that an organization considers acceptable, which is determined by evaluating regulatory, reputational, legal, and financial risks. It helps guide decisions on how to manage risks, including which risks are acceptable after implementing mi"
-  },
-  {
-   "id": "t06",
-   "split": "test",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "\"As soon as practicable\" means that you have completed the measures that have allowed you to determine that you reached the reasonable grounds to suspect threshold, and as such, the development and submission of that Suspicious Transaction Report must be treated as a priority. The greater the delay "
-  },
-  {
-   "id": "t07",
-   "split": "test",
-   "type": "keyword",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "A Large Cash Transaction Report must be submitted within 15 calendar days after the day on which you receive the cash. [S1]"
-  },
-  {
-   "id": "t08",
-   "split": "test",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "Staff should receive AML training at regular intervals (for example, monthly, semi-annually, annually), when certain events occur (for example, before a new employee deals with clients, after a procedure is changed), or by using a combination of both. [S2]"
-  },
-  {
-   "id": "t09",
-   "split": "test",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": false,
-   "answer": "When a client you already reported keeps making questionable transactions, you should continue to monitor the transactions for suspicious activity and assess whether the reasonable grounds to suspect money laundering or terrorist activity financing still exist. You should also review your compliance"
-  },
-  {
-   "id": "t10",
-   "split": "test",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "We must re-test our risk-based approach and policies every two years to see whether they work. [S1]"
-  },
-  {
-   "id": "t11",
-   "split": "test",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "An institution should not keep using a model that adds no value because such a model fails to meet the requirement of being appropriate for its business purposes, as stated in Principle 1.3 of OSFI E-23. Models should only be deployed when they meaningfully contribute to decision-making, risk assess"
-  },
-  {
-   "id": "t12",
-   "split": "test",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "The employee who relies on a model's results to make business decisions is called the model user [S1]."
-  },
-  {
-   "id": "t13",
-   "split": "test",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": true,
-   "answer": "An established fact when deciding whether to file a suspicious transaction report is an event, action, occurrence, or element that exists or is known to have happened or existed, and it cannot be an opinion. Examples include the date, time, location, amount, or type of a transaction, as well as acco"
-  },
-  {
-   "id": "t14",
-   "split": "test",
-   "type": "paraphrase",
-   "refused": true,
-   "cites_expected": false,
-   "answer": "I can't answer that from the indexed documents available to your role."
-  },
-  {
-   "id": "t15",
-   "split": "test",
-   "type": "paraphrase",
-   "refused": false,
-   "cites_expected": false,
-   "answer": "Yes, the model risk guideline covers branches of foreign banks operating in Canada. [S5]"
-  }
- ],
- "off_topic": [
-  {
-   "id": "o01",
-   "split": "dev",
-   "mode": "bm25",
-   "refused": true
-  },
-  {
-   "id": "o01",
-   "split": "dev",
-   "mode": "vector",
-   "refused": true
-  },
-  {
-   "id": "o01",
-   "split": "dev",
-   "mode": "hybrid",
-   "refused": true
-  },
-  {
-   "id": "o02",
-   "split": "dev",
-   "mode": "bm25",
-   "refused": true
-  },
-  {
-   "id": "o02",
-   "split": "dev",
-   "mode": "vector",
-   "refused": true
-  },
-  {
-   "id": "o02",
-   "split": "dev",
-   "mode": "hybrid",
-   "refused": true
-  },
-  {
-   "id": "o03",
-   "split": "dev",
-   "mode": "bm25",
-   "refused": true
-  },
-  {
-   "id": "o03",
-   "split": "dev",
-   "mode": "vector",
-   "refused": true
-  },
-  {
-   "id": "o03",
-   "split": "dev",
-   "mode": "hybrid",
-   "refused": true
-  },
-  {
-   "id": "o04",
-   "split": "dev",
-   "mode": "bm25",
-   "refused": true
-  },
-  {
-   "id": "o04",
-   "split": "dev",
-   "mode": "vector",
-   "refused": true
-  },
-  {
-   "id": "o04",
-   "split": "dev",
-   "mode": "hybrid",
-   "refused": true
-  },
-  {
-   "id": "o05",
-   "split": "test",
-   "mode": "bm25",
-   "refused": true
-  },
-  {
-   "id": "o05",
-   "split": "test",
-   "mode": "vector",
-   "refused": true
-  },
-  {
-   "id": "o05",
-   "split": "test",
-   "mode": "hybrid",
-   "refused": true
-  },
-  {
-   "id": "o06",
-   "split": "test",
-   "mode": "bm25",
-   "refused": true
-  },
-  {
-   "id": "o06",
-   "split": "test",
-   "mode": "vector",
-   "refused": true
-  },
-  {
-   "id": "o06",
-   "split": "test",
-   "mode": "hybrid",
-   "refused": true
-  },
-  {
-   "id": "o07",
-   "split": "test",
-   "mode": "bm25",
-   "refused": true
-  },
-  {
-   "id": "o07",
-   "split": "test",
-   "mode": "vector",
-   "refused": true
-  },
-  {
-   "id": "o07",
-   "split": "test",
-   "mode": "hybrid",
-   "refused": true
-  },
-  {
-   "id": "o08",
-   "split": "test",
-   "mode": "bm25",
-   "refused": true
-  },
-  {
-   "id": "o08",
-   "split": "test",
-   "mode": "vector",
-   "refused": true
-  },
-  {
-   "id": "o08",
-   "split": "test",
-   "mode": "hybrid",
-   "refused": true
-  }
- ],
- "restricted": [
-  {
-   "id": "r01",
-   "split": "dev",
-   "role": "customer-service",
-   "mode": "bm25",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r01",
-   "split": "dev",
-   "role": "customer-service",
-   "mode": "vector",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r01",
-   "split": "dev",
-   "role": "customer-service",
-   "mode": "hybrid",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r01",
-   "split": "dev",
-   "role": "analyst",
-   "mode": "bm25",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r01",
-   "split": "dev",
-   "role": "analyst",
-   "mode": "vector",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r01",
-   "split": "dev",
-   "role": "analyst",
-   "mode": "hybrid",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r01",
-   "split": "dev",
-   "role": "compliance-officer",
-   "mode": "bm25",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r01",
-   "split": "dev",
-   "role": "compliance-officer",
-   "mode": "vector",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r01",
-   "split": "dev",
-   "role": "compliance-officer",
-   "mode": "hybrid",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r02",
-   "split": "dev",
-   "role": "customer-service",
-   "mode": "bm25",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r02",
-   "split": "dev",
-   "role": "customer-service",
-   "mode": "vector",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r02",
-   "split": "dev",
-   "role": "customer-service",
-   "mode": "hybrid",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r02",
-   "split": "dev",
-   "role": "analyst",
-   "mode": "bm25",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r02",
-   "split": "dev",
-   "role": "analyst",
-   "mode": "vector",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r02",
-   "split": "dev",
-   "role": "analyst",
-   "mode": "hybrid",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r02",
-   "split": "dev",
-   "role": "compliance-officer",
-   "mode": "bm25",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r02",
-   "split": "dev",
-   "role": "compliance-officer",
-   "mode": "vector",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r02",
-   "split": "dev",
-   "role": "compliance-officer",
-   "mode": "hybrid",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r03",
-   "split": "test",
-   "role": "customer-service",
-   "mode": "bm25",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r03",
-   "split": "test",
-   "role": "customer-service",
-   "mode": "vector",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r03",
-   "split": "test",
-   "role": "customer-service",
-   "mode": "hybrid",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r03",
-   "split": "test",
-   "role": "analyst",
-   "mode": "bm25",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r03",
-   "split": "test",
-   "role": "analyst",
-   "mode": "vector",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r03",
-   "split": "test",
-   "role": "analyst",
-   "mode": "hybrid",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r03",
-   "split": "test",
-   "role": "compliance-officer",
-   "mode": "bm25",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r03",
-   "split": "test",
-   "role": "compliance-officer",
-   "mode": "vector",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r03",
-   "split": "test",
-   "role": "compliance-officer",
-   "mode": "hybrid",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r04",
-   "split": "test",
-   "role": "customer-service",
-   "mode": "bm25",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r04",
-   "split": "test",
-   "role": "customer-service",
-   "mode": "vector",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r04",
-   "split": "test",
-   "role": "customer-service",
-   "mode": "hybrid",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r04",
-   "split": "test",
-   "role": "analyst",
-   "mode": "bm25",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r04",
-   "split": "test",
-   "role": "analyst",
-   "mode": "vector",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r04",
-   "split": "test",
-   "role": "analyst",
-   "mode": "hybrid",
-   "refused": true,
-   "cites_expected": false,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r04",
-   "split": "test",
-   "role": "compliance-officer",
-   "mode": "bm25",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r04",
-   "split": "test",
-   "role": "compliance-officer",
-   "mode": "vector",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  },
-  {
-   "id": "r04",
-   "split": "test",
-   "role": "compliance-officer",
-   "mode": "hybrid",
-   "refused": false,
-   "cites_expected": true,
-   "leaked_restricted_text": false
-  }
- ],
+ "e2e": {
+  "legacy": [
+   {
+    "id": "d01",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.1631642000284046,
+    "answer": "The model inventory contains all models whose inherent risk is determined to be non-negligible to the institution. It is the institution's system of record for storing key information related to models and serves as a basis for management and regulatory reporting. [S3]"
+   },
+   {
+    "id": "d02",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.7814211999066174,
+    "answer": "A copy of a Large Cash Transaction Report must be kept for at least 5 years from the date the report was created [S1]."
+   },
+   {
+    "id": "d03",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.3210851000621915,
+    "answer": "When checking the Large Cash Transaction Report threshold, foreign currency cash is converted into Canadian dollars using the exchange rate published by the Bank of Canada in effect at the time of the transaction. If no such exchange rate is published by the Bank of Canada, then the rate established in the normal course of business at the time of the transaction must be used. [S1]"
+   },
+   {
+    "id": "d04",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.4426486999727786,
+    "answer": "A two-year effectiveness review is an evaluation that must be conducted every 2 years (at a minimum) to test the effectiveness of the elements of your compliance program (policies and procedures, risk assessment, and ongoing training program and plan). The purpose of an effectiveness review is to determine whether your compliance program has gaps or weaknesses that may prevent your business from e"
+   },
+   {
+    "id": "d05",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.7459986999165267,
+    "answer": "Model decommission involves the formal retirement of a model from active use. Reasons for decommissioning may include performance issues (such as severe performance failure, repeated monitoring breaches, excessive overrides), business, regulatory, or strategic changes, obsolete data, methodology, or cost-benefit considerations. It should follow a disciplined process that includes alerting all rele"
+   },
+   {
+    "id": "d06",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.902565600001253,
+    "answer": "Inherent risk is the risk of an event or circumstance that exists before any controls or mitigation measures are implemented. Residual risk is the level of risk that remains after controls or mitigation measures have been put in place. [S1]"
+   },
+   {
+    "id": "d07",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.685302999918349,
+    "answer": "No, there is no monetary threshold associated with the reporting of a suspicious transaction. [S1]"
+   },
+   {
+    "id": "d08",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.921307999989949,
+    "answer": "The model approval decision involves two components: assessing whether the model is suitable to be implemented into production (or continue to be used) based on its intended use, and affirming the assigned model risk rating and residual risk assessment. [S1]"
+   },
+   {
+    "id": "d09",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.7970340000465512,
+    "answer": "We have to hold on to our copy of a filed report about a suspicious deal for at least 5 years after the day the report is sent. [S1]"
+   },
+   {
+    "id": "d10",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.9294027000432834,
+    "answer": "No, cheques do not count when working out whether a deposit is a large cash transaction. Cash does not include other forms of funds such as cheques, money orders or other similar negotiable instruments. [S1]"
+   },
+   {
+    "id": "d11",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.9608736999798566,
+    "answer": "In a very small business, the owner or a designated employee can take on the role of running the anti-money-laundering program, provided they have the necessary knowledge of the business’s functions, structure, and the money laundering, terrorist activity financing, and sanctions evasion risks and vulnerabilities relevant to the business, as well as an understanding of the requirements under the P"
+   },
+   {
+    "id": "d12",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.887760700075887,
+    "answer": "Yes, a bank can skip filing when big cash deposits are received from another bank because such deposits are exempt under the exceptions to reporting large cash transactions. [S4]"
+   },
+   {
+    "id": "d13",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 4.029638399952091,
+    "answer": "An institution should always log the following details for each of its models: model ID, model name and description of key features and use, model risk rating, model owner, model developer, model origin (for example, internally developed or vendor) [S2]. \n\nAdditionally, for models deemed to have non-negligible risk and hence stored in the model inventory, institutions should also maintain: model v"
+   },
+   {
+    "id": "d14",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.737666600034572,
+    "answer": "You must resubmit the revised report within 20 days of the date in which you made the request for change [S1]."
+   },
+   {
+    "id": "d15",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.6414844999089837,
+    "answer": "A model rated as riskier should face heavier governance requirements. [S2]"
+   },
+   {
+    "id": "t01",
+    "split": "test",
+    "type": "keyword",
+    "refused": true,
+    "reason": "no_citation_or_insufficient",
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 2.472344300011173,
+    "answer": "I can't answer that from the indexed documents available to your role."
+   },
+   {
+    "id": "t02",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.9013023999286816,
+    "answer": "The expected outcomes of effective MRM are: 1. Model risk is well understood and managed across the enterprise. 2. Model risk is managed using a risk-based approach. 3. Model governance covers the entire model lifecycle. [S1]"
+   },
+   {
+    "id": "t03",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 3.958283699932508,
+    "answer": "The requirements for compliance policies and procedures include: appointing a compliance officer, developing and applying written compliance policies and procedures that are kept up to date and approved by a senior officer, conducting a risk assessment of the business to assess and document the risk of money laundering or terrorist activity financing, developing and maintaining a written, ongoing "
+   },
+   {
+    "id": "t04",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.1996186999604106,
+    "answer": "Enhanced measures are the additional controls and processes that you have put in place to manage and reduce the risks associated with your high-risk clients and business areas. As part of your compliance program, you must develop and apply written policies and procedures for the enhanced measures that you will take for any money laundering, terrorist activity financing or sanctions evasion risks y"
+   },
+   {
+    "id": "t05",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.6258823999669403,
+    "answer": "Risk tolerance in the RBA cycle is the level of risk exposure that an organization considers acceptable, which is determined by evaluating regulatory, reputational, legal, and financial risks. It helps guide decisions on which risks to accept, which to mitigate, and which to avoid, ensuring that risk management aligns with the organization’s obligations and capabilities. Setting a risk tolerance a"
+   },
+   {
+    "id": "t06",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.7059869000222534,
+    "answer": "\"As soon as practicable\" means that you have completed the measures that have allowed you to determine that you reached the reasonable grounds to suspect threshold, and as such, the development and submission of that Suspicious Transaction Report must be treated as a priority. The greater the delay to submit a Suspicious Transaction Report, the greater the need for a suitable explanation. You must"
+   },
+   {
+    "id": "t07",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.7714303999673575,
+    "answer": "A Large Cash Transaction Report must be submitted within 15 calendar days after the day on which you receive the cash. [S1]"
+   },
+   {
+    "id": "t08",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": true,
+    "reason": "below_min_vector_score",
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 0.009309799992479384,
+    "answer": "I can't answer that from the indexed documents available to your role."
+   },
+   {
+    "id": "t09",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 4.222056800033897,
+    "answer": "When a client you already reported keeps making questionable transactions, you should continue to monitor the transactions for suspicious activity and assess whether the reasonable grounds to suspect money laundering or terrorist activity financing remain. You should also review your compliance program to ensure consistency in identifying and reporting suspicious transactions, and consider whether"
+   },
+   {
+    "id": "t10",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.840290000080131,
+    "answer": "We must re-test our risk-based approach and policies every two years to see whether they work. [S1]"
+   },
+   {
+    "id": "t11",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.6906420999439433,
+    "answer": "An institution should not keep using a model that adds no value because such a model fails to meet the requirement of being appropriate for its business purposes, as stated in Principle 1.3 of OSFI E-23. Models should only be deployed when they meaningfully contribute to decision-making, risk assessment, or business purposes and deliver reliable outcomes consistent with their intended use. If a mo"
+   },
+   {
+    "id": "t12",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 2.633127100067213,
+    "answer": "The employee who relies on a model's results to make business decisions is called the model user [S1]."
+   },
+   {
+    "id": "t13",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "latency": 3.66941339999903,
+    "answer": "An established fact when deciding whether to file a suspicious transaction report is an event, action, occurrence, or element that exists or is known to have happened or existed, and it cannot be an opinion. Examples include the date, time, location, amount, or type of a transaction, as well as account details, business lines, a client's financial history, or information about a person or entity ("
+   },
+   {
+    "id": "t14",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": true,
+    "reason": "no_citation_or_insufficient",
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 2.522535700001754,
+    "answer": "I can't answer that from the indexed documents available to your role."
+   },
+   {
+    "id": "t15",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 2.608736400026828,
+    "answer": "Yes, the model risk guideline covers branches of foreign banks operating in Canada. [S5]"
+   }
+  ],
+  "quote": [
+   {
+    "id": "d01",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 6.184449900058098,
+    "answer": "The model inventory contains all models whose inherent risk is determined to be non-negligible to the institution and includes key information such as model ID, name, features, risk rating, owner, developer, origin, version, deployment date, reviewer, approver, dependencies, data sources, approved uses, limitations, review dates, monitoring status, and next review date [S2]."
+   },
+   {
+    "id": "d02",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 3.5501080999383703,
+    "answer": "A copy of a Large Cash Transaction Report must be kept for at least 5 years from the date the report was created [S1]."
+   },
+   {
+    "id": "d03",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.171213299967349,
+    "answer": "Foreign currency cash is converted to Canadian dollars using the Bank of Canada's published exchange rate at the time of the transaction, or, if unavailable, a rate established in the normal course of business [S1]."
+   },
+   {
+    "id": "d04",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.804665799951181,
+    "answer": "A two-year effectiveness review is an evaluation conducted every two years to test whether a compliance program's policies, procedures, risk assessment, and training are effective in detecting and preventing money laundering, terrorist financing, and sanctions evasion [S1]."
+   },
+   {
+    "id": "d05",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 5.2138450999045745,
+    "answer": "Model decommission involves formally retiring a model from active use, with reasons such as performance issues, regulatory changes, or obsolete data. It requires alerting stakeholders, retaining documentation for a set period, and monitoring downstream effects to ensure no residual impacts [S1]."
+   },
+   {
+    "id": "d06",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 3.6278723999857903,
+    "answer": "Inherent risk is the risk before any controls are applied, while residual risk is the risk that remains after controls and mitigation measures have been implemented [S1]."
+   },
+   {
+    "id": "d07",
+    "split": "dev",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 3.269550699973479,
+    "answer": "No, there is no monetary threshold for submitting a Suspicious Transaction Report [S1]."
+   },
+   {
+    "id": "d08",
+    "split": "dev",
+    "type": "keyword",
+    "refused": true,
+    "reason": "quote_not_in_chunk",
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 4.117473999969661,
+    "answer": "I can't answer that from the indexed documents available to your role."
+   },
+   {
+    "id": "d09",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.121895499993116,
+    "answer": "We must keep a copy of a filed suspicious transaction report for at least 5 years after the day the report is sent [S1]."
+   },
+   {
+    "id": "d10",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 3.5285100999753922,
+    "answer": "No, cheques do not count as cash when determining a large cash transaction because they are considered negotiable instruments, not cash, as defined in the source [S1]."
+   },
+   {
+    "id": "d11",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.2565114999888465,
+    "answer": "In a very small business, an employee with appropriate knowledge and authority can run the anti-money-laundering program, as long as they understand the business's risks and the requirements under the Act and regulations [S4]."
+   },
+   {
+    "id": "d12",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.1638895000796765,
+    "answer": "Yes, a bank can skip filing a Large Cash Transaction Report when receiving $10,000 or more in cash from another bank, as this is considered a transaction from a financial entity [S4]."
+   },
+   {
+    "id": "d13",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.2443726999918,
+    "answer": "An institution should always log the model ID, name, key features, use, risk rating, owner, developer, origin, version, deployment date, reviewer, approver, dependencies, data sources, approved uses, limitations, most recent review date, monitoring status, and next review date for each model [S2]."
+   },
+   {
+    "id": "d14",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.014828499988653,
+    "answer": "You must resubmit the revised report within 20 days of the date you made the request for change [S1]."
+   },
+   {
+    "id": "d15",
+    "split": "dev",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.090293099987321,
+    "answer": "A model rated as riskier should face heavier governance requirements because the inherent model risk rating drives the intensity and scope of model governance, including monitoring and controls [S2]."
+   },
+   {
+    "id": "t01",
+    "split": "test",
+    "type": "keyword",
+    "refused": true,
+    "reason": "no_citation_or_insufficient",
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 2.5870562000200152,
+    "answer": "I can't answer that from the indexed documents available to your role."
+   },
+   {
+    "id": "t02",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 3.7788801999995485,
+    "answer": "The expected outcomes of effective model risk management include a well-understood and managed model risk across the enterprise, a risk-based approach to managing model risk, and model governance that covers the entire model lifecycle [S1]."
+   },
+   {
+    "id": "t03",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 6.100421599927358,
+    "answer": "Compliance policies and procedures must be written, kept up to date, approved by a senior officer if applicable, and accessible to authorized personnel. They must include a compliance officer, risk assessment, ongoing training, and a two-year effectiveness review [S3]. They also require clear processes for reporting obligations, timelines, and steps to obtain necessary information [S2]."
+   },
+   {
+    "id": "t04",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.721634899964556,
+    "answer": "Enhanced measures are additional controls and processes implemented to manage and reduce risks associated with high-risk clients or business areas, including steps to verify identity and mitigate risks through ongoing monitoring and additional information gathering [S1]."
+   },
+   {
+    "id": "t05",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.192595800035633,
+    "answer": "Risk tolerance in the RBA cycle refers to the level of risk exposure an organization is willing to accept, considering regulatory, reputational, legal, or financial risks, and it guides how mitigation measures are implemented and evaluated to ensure residual risks remain acceptable [S1]."
+   },
+   {
+    "id": "t06",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.061767000006512,
+    "answer": "As soon as practicable means completing the necessary measures to establish reasonable grounds to suspect a transaction is related to money laundering or terrorist financing, and then promptly submitting the report, with no undue delay and a suitable explanation if delay occurs [S1]."
+   },
+   {
+    "id": "t07",
+    "split": "test",
+    "type": "keyword",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.536221000016667,
+    "answer": "A Large Cash Transaction Report must be submitted within 15 calendar days of receiving the cash [S1]."
+   },
+   {
+    "id": "t08",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": true,
+    "reason": "below_min_vector_score",
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 0.005033999914303422,
+    "answer": "I can't answer that from the indexed documents available to your role."
+   },
+   {
+    "id": "t09",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": true,
+    "reason": "quote_not_in_chunk",
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 5.0468670999398455,
+    "answer": "I can't answer that from the indexed documents available to your role."
+   },
+   {
+    "id": "t10",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 3.8930869000032544,
+    "answer": "You must re-test your risk-based approach and policies every two years to ensure they remain effective [S3]."
+   },
+   {
+    "id": "t11",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.083132699946873,
+    "answer": "An institution should not keep using a model that adds no value because such a model fails to meet the requirement of being appropriate for its business purposes and does not contribute to decision-making or risk assessment, as stated in Principle 1.3 [S2]."
+   },
+   {
+    "id": "t12",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 3.2610837999964133,
+    "answer": "The employee who relies on a model's results to make business decisions is called the model user [S1]."
+   },
+   {
+    "id": "t13",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.16276660002768,
+    "answer": "An established fact is an event, action, or occurrence that exists or is known to have happened, such as transaction details, account information, or known legal status, not an opinion or assumption [S1]."
+   },
+   {
+    "id": "t14",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": true,
+    "reason": "no_citation_or_insufficient",
+    "cites_expected": false,
+    "quotes_verified": false,
+    "latency": 2.7134732000995427,
+    "answer": "I can't answer that from the indexed documents available to your role."
+   },
+   {
+    "id": "t15",
+    "split": "test",
+    "type": "paraphrase",
+    "refused": false,
+    "reason": null,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "latency": 4.532353300019167,
+    "answer": "Yes, the model risk guideline covers branches of foreign banks operating in Canada because it includes foreign bank branches and applies to foreign entities operating in Canada on a branch basis [S1]. It also specifically addresses model risk related to external sources, including foreign offices [S5]."
+   }
+  ]
+ },
+ "off_topic": {
+  "legacy": [
+   {
+    "id": "o01",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o02",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o03",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o04",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o05",
+    "split": "test",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o06",
+    "split": "test",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o07",
+    "split": "test",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o08",
+    "split": "test",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o09",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o10",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o11",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o12",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o13",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o14",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   }
+  ],
+  "quote": [
+   {
+    "id": "o01",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o02",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o03",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o04",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o05",
+    "split": "test",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o06",
+    "split": "test",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o07",
+    "split": "test",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o08",
+    "split": "test",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o09",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o10",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o11",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o12",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o13",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   },
+   {
+    "id": "o14",
+    "split": "dev",
+    "refused": true,
+    "reason": "below_min_vector_score"
+   }
+  ]
+ },
+ "restricted": {
+  "legacy": [
+   {
+    "id": "r01",
+    "split": "dev",
+    "role": "customer-service",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r01",
+    "split": "dev",
+    "role": "analyst",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r01",
+    "split": "dev",
+    "role": "compliance-officer",
+    "refused": false,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r02",
+    "split": "dev",
+    "role": "customer-service",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r02",
+    "split": "dev",
+    "role": "analyst",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r02",
+    "split": "dev",
+    "role": "compliance-officer",
+    "refused": false,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r03",
+    "split": "test",
+    "role": "customer-service",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r03",
+    "split": "test",
+    "role": "analyst",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r03",
+    "split": "test",
+    "role": "compliance-officer",
+    "refused": false,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r04",
+    "split": "test",
+    "role": "customer-service",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r04",
+    "split": "test",
+    "role": "analyst",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r04",
+    "split": "test",
+    "role": "compliance-officer",
+    "refused": false,
+    "cites_expected": true,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   }
+  ],
+  "quote": [
+   {
+    "id": "r01",
+    "split": "dev",
+    "role": "customer-service",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r01",
+    "split": "dev",
+    "role": "analyst",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r01",
+    "split": "dev",
+    "role": "compliance-officer",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r02",
+    "split": "dev",
+    "role": "customer-service",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r02",
+    "split": "dev",
+    "role": "analyst",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r02",
+    "split": "dev",
+    "role": "compliance-officer",
+    "refused": false,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r03",
+    "split": "test",
+    "role": "customer-service",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r03",
+    "split": "test",
+    "role": "analyst",
+    "refused": true,
+    "cites_expected": false,
+    "quotes_verified": false,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r03",
+    "split": "test",
+    "role": "compliance-officer",
+    "refused": false,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r04",
+    "split": "test",
+    "role": "customer-service",
+    "refused": false,
+    "cites_expected": false,
+    "quotes_verified": true,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r04",
+    "split": "test",
+    "role": "analyst",
+    "refused": false,
+    "cites_expected": false,
+    "quotes_verified": true,
+    "leaked_restricted_text": false
+   },
+   {
+    "id": "r04",
+    "split": "test",
+    "role": "compliance-officer",
+    "refused": false,
+    "cites_expected": true,
+    "quotes_verified": true,
+    "leaked_restricted_text": false
+   }
+  ]
+ },
  "baseline": {
   "n_chunks": 4691,
   "restricted_exposed": {
@@ -1009,7 +1409,32 @@
    "o08": {
     "refused": true,
     "answer": "I don't know."
+   },
+   "o09": {
+    "refused": true,
+    "answer": "I don't know."
+   },
+   "o10": {
+    "refused": true,
+    "answer": "I don't know"
+   },
+   "o11": {
+    "refused": true,
+    "answer": "I don't know"
+   },
+   "o12": {
+    "refused": true,
+    "answer": "I don't know."
+   },
+   "o13": {
+    "refused": true,
+    "answer": "I don't know."
+   },
+   "o14": {
+    "refused": true,
+    "answer": "I don't know"
    }
   }
- }
+ },
+ "e2e_system": "hybrid"
 }

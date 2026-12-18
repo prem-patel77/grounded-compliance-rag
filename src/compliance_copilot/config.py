@@ -16,8 +16,9 @@ ROLES = {"customer-service": 0, "analyst": 1, "compliance-officer": 2}
 TOP_K = 5
 RRF_K = 60
 # Refuse when the best cosine over the role's readable chunks is below this. Tuned on the DEV split of
-# eval/golden.jsonl only (python eval/run_eval.py --tune): dev answerable top-1 cosine 0.702-0.908, dev off-topic
-# 0.533-0.605, any value in [0.605, 0.700] separates them; 0.65 is the midpoint. The margin is narrow (and the
-# earlier smoke test saw a banking-adjacent off-topic question at 0.664), so the LLM's INSUFFICIENT_EVIDENCE /
-# must-cite check remains a required second line of defence.
-MIN_VECTOR_SCORE = 0.65
+# eval/golden.jsonl only (python eval/run_eval.py --tune). Dev now includes 6 banking-adjacent hard negatives:
+# dev answerable top-1 cosine 0.702-0.908, dev off-topic/hard negatives 0.533-0.684; any value in [0.685, 0.700]
+# separates them and 0.693 is the midpoint. The gap is only ~0.02 wide: the cosine gate cannot be the only defence
+# (answerable questions near the bottom of the range will be falsely refused, hard negatives near the top slip through
+# to the LLM's INSUFFICIENT_EVIDENCE / quote check).
+MIN_VECTOR_SCORE = 0.693

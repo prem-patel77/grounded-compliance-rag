@@ -16,11 +16,13 @@ def embed(texts: list[str], batch: int = 32, kind: str = "document") -> np.ndarr
     return np.vstack(out)
 
 
-def ask_llm(prompt: str) -> str:
-    r = requests.post(f"{OLLAMA}/api/chat", json={
-        "model": CHAT_MODEL, "stream": False,
-        "messages": [{"role": "user", "content": prompt}],
-        "options": {"temperature": 0},
-    }, timeout=300)
+def ask_llm(prompt: str, schema: dict | None = None, num_predict: int | None = None) -> str:
+    """Chat call at temperature 0. `schema` (JSON schema) constrains the output via Ollama's structured outputs."""
+    body = {"model": CHAT_MODEL, "stream": False,
+            "messages": [{"role": "user", "content": prompt}],
+            "options": {"temperature": 0, **({"num_predict": num_predict} if num_predict else {})}}
+    if schema:
+        body["format"] = schema
+    r = requests.post(f"{OLLAMA}/api/chat", json=body, timeout=120)
     r.raise_for_status()
     return r.json()["message"]["content"]
