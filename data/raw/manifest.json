@@ -18,7 +18,7 @@
     "first_issued": "2017-11-20",
     "source_url": "https://fintrac-canafe.canada.ca/guidance-directives/compliance-conformite/Guide4/4-eng",
     "retrieved": "2026-12-18",
-    "note": "Version = the page's 'Date Modified' as served on the retrieval date.",
+    "note": "Version = the page's 'Date Modified' as served on the retrieval date. The shared 'Definitions' glossary is kept only in this document (skip_sections removes the identical glossary from the other FINTRAC pages to avoid near-duplicate chunks).",
     "clearance": "public"
   },
   "fintrac_risk_assessment.html": {
@@ -28,7 +28,10 @@
     "first_issued": "2015-05-30",
     "source_url": "https://fintrac-canafe.canada.ca/guidance-directives/compliance-conformite/rba/rba-eng",
     "retrieved": "2026-12-18",
-    "clearance": "public"
+    "clearance": "public",
+    "skip_sections": [
+      "Definitions"
+    ]
   },
   "fintrac_str.html": {
     "doc_id": "FINTRAC STR",
@@ -37,7 +40,10 @@
     "first_issued": "2024-04-08",
     "source_url": "https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/str-dod/str-dod-eng",
     "retrieved": "2026-12-18",
-    "clearance": "public"
+    "clearance": "public",
+    "skip_sections": [
+      "Definitions"
+    ]
   },
   "fintrac_lctr.html": {
     "doc_id": "FINTRAC LCTR",
@@ -46,7 +52,10 @@
     "first_issued": "2023-10-23",
     "source_url": "https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/lctr-doie/lctr-doie-eng",
     "retrieved": "2026-12-18",
-    "clearance": "public"
+    "clearance": "public",
+    "skip_sections": [
+      "Definitions"
+    ]
   },
   "synthetic_internal_policy.md": {
     "doc_id": "SYN-INT-001",
