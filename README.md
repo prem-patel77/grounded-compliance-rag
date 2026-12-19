@@ -1,20 +1,16 @@
 # Grounded Compliance RAG
 
-A local, fully offline retrieval-augmented-generation (RAG) demo for **Canadian banking compliance questions**. It answers only from a small set of
-public regulatory documents (OSFI Guideline E-23 on model risk management and four FINTRAC guidance pages), cites the exact section and page it used,
-checks that the quoted evidence really appears in the cited passage, refuses when it cannot ground an answer, hides restricted documents from
-roles that may not read them, and redacts personal data from queries and logs. Everything runs on one machine with Ollama
-(`nomic-embed-text` for embeddings, `qwen3:4b-instruct` for answers).
+A local RAG demo for **Canadian banking compliance questions**. It answers only from a small set of public documents: OSFI Guideline E-23 on model risk management and four FINTRAC guidance pages. Every answer cites the section and page it came from. The code checks that the quoted evidence really appears in that passage, and the system refuses when it can't back an answer up. Restricted documents are hidden from roles that shouldn't read them, and personal data is redacted from queries and logs. It all runs on one machine with Ollama (`nomic-embed-text` for embeddings, `qwen3:4b-instruct` for answers).
 
-> **This is a learning/portfolio project, not legal or compliance advice.** It makes no claim of zero hallucinations (see [Limitations](#limitations)).
+> **This is a learning and portfolio project, not legal or compliance advice.** I don't claim it never hallucinates. See [Limitations](#limitations).
 
 > ### Key findings
-> - **What it does:** answers Canadian AML / model-risk questions from OSFI E-23 and four FINTRAC guidance pages, cites section and page, verifies a quoted passage, refuses when it cannot ground an answer, and hides restricted documents from roles that may not read them. Fully local.
-> - **Retrieval (held-out, 15 questions, run once):** vector search found an expected section in the top 5 for **13/15** questions, against **9/15** (lenient scoring) and **7/15** (strict) for the naive blank-line baseline.
-> - **Refusal:** **10/10** banking-adjacent questions the documents cannot answer were refused.
+> - **What it does:** answers Canadian AML and model-risk questions from OSFI E-23 and four FINTRAC guidance pages. It cites the section and page, verifies a quoted passage, refuses when it can't ground an answer, and hides restricted documents from roles that shouldn't read them. It runs fully locally.
+> - **Retrieval (held-out, 15 questions, run once):** vector search put an expected section in the top 5 for **13/15** questions. The naive blank-line baseline got **9/15** (lenient scoring) and **7/15** (strict).
+> - **Refusal:** **10/10** banking-adjacent questions the documents can't answer were refused.
 > - **End to end:** **10/15** answerable held-out questions were answered with the expected section cited and the quote verified.
-> - **Main weakness:** paraphrased questions are much harder than questions that reuse the documents' terms (vector hit@1 **2/8** on paraphrases vs 6/7 on keyword questions).
-> - **Caveat:** plain hybrid search scored slightly higher than the vector default on the held-out set (hit@5 14/15 vs 13/15), but with 15 questions the differences are **within noise**.
+> - **Main weakness:** paraphrased questions are much harder than questions that reuse the documents' wording (vector hit@1 **2/8** on paraphrases vs 6/7 on keyword questions).
+> - **Caveat:** plain hybrid search scored a little higher than the vector default on the held-out set (hit@5 14/15 vs 13/15), but with only 15 questions that difference is **within noise**.
 
 ## Architecture
 
@@ -37,22 +33,17 @@ flowchart LR
     REF --> LOG
 ```
 
-1. **Ingest** ([ingest.py](src/compliance_copilot/ingest.py)): PDF, HTML and Markdown become chunks of at most ~1,400 characters with a hierarchical section path
-   (e.g. `D. Model lifecycle management > D.2 Components of the model lifecycle > Model decommission`) and a page number (PDF only). Text is normalised
-   (typographic dashes and quotes to ASCII), navigation/TOC/boilerplate is dropped, tables become `col | col` lines.
-2. **Index**: BM25 over `section + text`, and `nomic-embed-text` vectors (with the model's `search_document:` / `search_query:` prefixes).
-3. **Role filter** ([rbac.py](src/compliance_copilot/rbac.py)): every chunk has a clearance (`public` < `internal` < `compliance-only`); a role reads its level and below.
-   Chunks above the role's level are removed *before* ranking, so they cannot reach the LLM.
-4. **Retrieve** ([retrieve.py](src/compliance_copilot/retrieve.py)): the default is plain vector search; BM25, hybrid (RRF / weighted RRF / normalised-score fusion),
-   LLM reranking and query rewriting are available and were evaluated (see below).
-5. **Gate**: if the best cosine over everything the role may read is below `MIN_VECTOR_SCORE`, the question is refused without calling the LLM.
-6. **Grounded answer** ([answer.py](src/compliance_copilot/answer.py)): the model must return JSON with the answer and, for every source it cites, a verbatim quote.
-   Code checks each quote against the cited chunk; any failure, or an `[S#]` tag with no verified quote, means refusal.
-7. **Audit log**: only the redacted question, role, refusal flag/reason and chunk ids are logged ([pii.py](src/compliance_copilot/pii.py): regexes with Luhn checks for SIN and card numbers).
+1. **Ingest** ([ingest.py](src/compliance_copilot/ingest.py)): PDF, HTML and Markdown files are split into chunks of at most about 1,400 characters. Each chunk gets a section path (for example `D. Model lifecycle management > D.2 Components of the model lifecycle > Model decommission`) and, for PDFs, a page number. Typographic dashes and quotes are converted to plain ASCII, navigation and table-of-contents text is dropped, and tables become `col | col` lines.
+2. **Index**: BM25 over `section + text`, plus `nomic-embed-text` vectors (with the model's `search_document:` and `search_query:` prefixes).
+3. **Role filter** ([rbac.py](src/compliance_copilot/rbac.py)): every chunk has a clearance level (`public` < `internal` < `compliance-only`) and a role can read its own level and below. Chunks above the role's level are removed *before* ranking, so they never reach the LLM.
+4. **Retrieve** ([retrieve.py](src/compliance_copilot/retrieve.py)): the default is plain vector search. BM25, hybrid (RRF, weighted RRF and normalised-score fusion), LLM reranking and query rewriting are also available and were evaluated (see below).
+5. **Gate**: if the best cosine score among everything the role may read is below `MIN_VECTOR_SCORE`, the question is refused without calling the LLM.
+6. **Grounded answer** ([answer.py](src/compliance_copilot/answer.py)): the model must return JSON with the answer and a verbatim quote for every source it cites. The code checks each quote against the cited chunk. If any quote fails, or an `[S#]` tag has no verified quote, the answer is refused.
+7. **Audit log**: only the redacted question, role, refusal flag and reason, and chunk ids are logged ([pii.py](src/compliance_copilot/pii.py) uses regexes with Luhn checks for SIN and card numbers).
 
 ## Example session
 
-Real output of `uv run copilot` (default vector mode, one question per run; the full transcript is [docs/example_session.txt](docs/example_session.txt)).
+Real output of `uv run copilot` (default vector mode, one question per run). The full transcript is in [docs/example_session.txt](docs/example_session.txt).
 
 **An answered question with citation** (analyst):
 
@@ -65,10 +56,9 @@ The 24-hour rule requires submitting a Large Cash Transaction Report when two or
 Ask: 
 ```
 
-The citation points to the right section. Note that the answer says "two or more cash transactions of $10,000 or more"; the source says two or more amounts that **total** $10,000 or more.
-The quote check cannot catch a paraphrase that slightly changes the meaning, which is why it is not entailment (see Limitations).
+The citation points to the right section. One thing to notice: the answer says "two or more cash transactions of $10,000 or more", but the source says two or more amounts that **total** $10,000 or more. The quote check can't catch a paraphrase that shifts the meaning slightly, which is why it isn't entailment (see Limitations).
 
-**A refusal** (a question outside the documents; refused by the cosine gate before the model is called):
+**A refusal** (a question outside the documents, refused by the cosine gate before the model is called):
 
 ```text
 $ uv run copilot --role analyst   # question: How do I file a GST return with the CRA?
@@ -97,23 +87,17 @@ The internal policy requires production models to be re-reviewed by the validati
 Ask: 
 ```
 
-The analyst role cannot see the compliance-only policy, so retrieval never returns it and the model refuses. I first tried a different question on this policy ("How quickly must an analyst escalate a suspected money laundering transaction internally?");
-the analyst was refused as expected, but the **compliance-officer was also refused** because of a quote-check artifact (see Limitations), so I used the question above for the demo.
+The analyst role can't see the compliance-only policy, so retrieval never returns it and the model refuses. I first tried a different question on this policy ("How quickly must an analyst escalate a suspected money laundering transaction internally?"). The analyst was refused as expected, but the compliance-officer was also refused because of a quote-check bug (see Limitations), so I used the question above for the demo.
 
 ## Results
 
-All numbers come from the scripts in [eval/](eval/); every question, its expected section and a supporting quote from the source text are in
-[golden.jsonl](eval/golden.jsonl) and [golden_heldout.jsonl](eval/golden_heldout.jsonl). A retrieval **hit** means a retrieved chunk lies under an expected
-section path of the expected document. Counts are `hits/questions (fraction)`.
+All numbers come from the scripts in [eval/](eval/). Every question, its expected section and a supporting quote from the source text are in [golden.jsonl](eval/golden.jsonl) and [golden_heldout.jsonl](eval/golden_heldout.jsonl). A retrieval **hit** means a retrieved chunk sits under an expected section path of the expected document. Counts are shown as `hits/questions (fraction)`.
 
 ### Held-out set (headline, run once)
 
-> **Post-held-out note:** the quote-check bug described under Limitations was found after this run and fixed in commit `454fc49`. The numbers below are the pre-fix, one-shot results; the held-out set was not re-run and its lock is untouched.
+> **Note on a fix made after this run:** the quote-check bug described under Limitations was found after this run and fixed in commit `454fc49`. The numbers below are the original one-shot results. I did not re-run the held-out set and its lock is untouched.
 
-15 answerable questions plus 10 banking-adjacent questions the documents do not answer. 5 answerable questions were written during development and
-**10 were written separately from the code and the retrieval system** (labelled `independent`; per-question source labels are in
-[results_heldout.md](eval/results_heldout.md)). The set was locked: it was run once, after all tuning and after the default configuration was fixed
-(vector search, quote-verified grounding, `MIN_VECTOR_SCORE = 0.693`), and nothing was changed afterwards.
+The set has 15 answerable questions and 10 banking-adjacent questions the documents don't answer. Five of the answerable questions were written during development. The other **10 were written separately from the code and the retrieval system** (labelled `independent`, with per-question labels in [results_heldout.md](eval/results_heldout.md)). The set was locked and run once, after all tuning and after the default configuration was fixed (vector search, quote-verified grounding, `MIN_VECTOR_SCORE = 0.693`). Nothing was changed afterwards.
 
 **Retrieval**
 
@@ -145,29 +129,21 @@ section path of the expected document. Counts are `hits/questions (fraction)`.
 | Hard negatives refused (10 questions, not split by type) | | | 10/10 (1.00) |
 | Mean seconds per answer | | | 3.5 |
 
-The 10 hard negatives (interest rates, down payments, CRA tax, Basel, CDIC, PIPEDA, ...) were all refused, every one by the cosine gate.
+The 10 hard negatives (interest rates, down payments, CRA tax, Basel, CDIC, PIPEDA and so on) were all refused, every one by the cosine gate.
 
-**How to read this honestly**
+**How to read these results**
 
-- Vector search won on the dev and test splits (below). On the independently written held-out questions, **plain hybrid (RRF 1:1) did better**
-  (hit@5 14/15 vs 13/15, MRR 0.769 vs 0.683). With 15 questions a single question moves hit@5 by 0.07, so these differences are **within noise**.
-  The default stayed vector because it was fixed before the held-out run, and I did not change it afterwards.
+- Vector search won on the dev and test splits (below). On the independently written held-out questions, **plain hybrid (RRF 1:1) did better** (hit@5 14/15 vs 13/15, MRR 0.769 vs 0.683). With 15 questions, one question moves hit@5 by 0.07, so these differences are **within noise**. The default stayed vector because I fixed it before the held-out run and didn't change it afterwards.
 - Paraphrased questions are the weak spot in every system (vector hit@1 on held-out paraphrases: 2/8).
-- Two answerable held-out questions were refused only because their best cosine fell under the gate (see the threshold table); one more was refused for insufficient evidence.
-- Two questions were answered with a verified quote but cited a different section than the one I expected; that can be a legitimate alternative section,
-  because the quote check proves only that the quoted text is in the cited chunk.
-- The naive baseline is `baseline/rag_baseline.py` re-run on the same documents (blank-line paragraphs, embeddings only, no metadata, no role filter).
-  It is scored under two rules: *strict* (the retrieved paragraph contains >= 60% of an expected chunk) and *lenient* (strict, or the paragraph lies >= 80% inside an
-  expected chunk). **The lenient rule was added after I had seen the strict numbers**, because the baseline's paragraphs are smaller than our chunks.
-  The baseline also has no role filter: it returned the restricted policy in its top 3 for 4 of 4 restricted questions.
+- Two answerable held-out questions were refused only because their best cosine fell under the gate (see the threshold table). One more was refused for insufficient evidence.
+- Two questions were answered with a verified quote but cited a different section than I expected. That can be a legitimate alternative section, because the quote check only proves the quoted text is in the cited chunk.
+- The naive baseline is `baseline/rag_baseline.py` re-run on the same documents (blank-line paragraphs, embeddings only, no metadata, no role filter). It is scored two ways. *Strict* means the retrieved paragraph contains at least 60% of an expected chunk. *Lenient* means strict, or the paragraph lies at least 80% inside an expected chunk. **I added the lenient rule after seeing the strict numbers**, because the baseline's paragraphs are smaller than my chunks. The baseline also has no role filter, and it returned the restricted policy in its top 3 for 4 of 4 restricted questions.
 
 <details>
-<summary><b>Dev and test splits</b> (used for tuning, shown for transparency; click to expand)</summary>
+<summary><b>Dev and test splits</b> (used for tuning, shown for transparency, click to expand)</summary>
 
 
-The 30 answerable questions in `golden.jsonl` are split into 15 dev (used to choose `MIN_VECTOR_SCORE`, fusion weights and the quote-check prompt) and 15 test.
-Test was not used to choose thresholds or weights, but I did look at its failures while debugging, and it was used to decide which variants to keep, so treat
-it as a development set too. All questions were written during development, from the downloaded text.
+The 30 answerable questions in `golden.jsonl` are split into 15 dev and 15 test. Dev was used to choose `MIN_VECTOR_SCORE`, the fusion weights and the quote-check prompt. Test wasn't used to choose thresholds or weights, but I did look at its failures while debugging and used it to decide which variants to keep, so treat it as a development set too. All questions were written during development, from the downloaded text.
 
 **TEST split**
 
@@ -236,14 +212,13 @@ End-to-end on these splits (default system = vector, quote-verified grounding):
 
 </details>
 
-Other variants measured in Step 5b and **not adopted** ([exp_fusion.md](eval/exp_fusion.md), [exp_llm.md](eval/exp_llm.md)): weighted RRF and normalised-score fusion (weights chosen on dev only),
-LLM reranking of the top 20 (+3 s per query, inconsistent gain: dev MRR 0.843 vs 0.900, test 0.933 vs 0.900 for vector), and LLM query rewriting (worse on both splits).
-Quote-verified grounding was adopted as a fail-closed safety check: an answer whose quote is not found in the cited chunk is refused. (An earlier comparison against tag-only citations was run on a different retrieval setup and its numbers are not preserved in the committed result files, so none are quoted here.)
+I also tried several other variants and did not adopt them (details in [exp_fusion.md](eval/exp_fusion.md) and [exp_llm.md](eval/exp_llm.md)). Weighted RRF and normalised-score fusion (weights chosen on dev only) didn't beat plain vector search on test. LLM reranking of the top 20 added about 3 seconds per query and gave inconsistent results (dev MRR 0.843 vs 0.900, test 0.933 vs 0.900 for vector). LLM query rewriting was worse on both splits.
+
+Quote-verified grounding was adopted as a fail-closed safety check: an answer whose quote isn't found in the cited chunk is refused. An earlier comparison against tag-only citations ran on a different retrieval setup and its numbers aren't in the committed result files, so I don't quote any here.
 
 ### Refusal threshold (report only)
 
-`MIN_VECTOR_SCORE` = 0.693 was chosen on the dev split as the midpoint of the range that separated dev answerables from dev negatives. How other values would behave on the
-30 dev+test answerable questions and 14 dev+test banking-adjacent negatives (best-cosine scores, vector mode):
+I chose `MIN_VECTOR_SCORE` = 0.693 on the dev split, as the midpoint of the range that separated dev answerable questions from dev negatives. Here is how other values would behave on the 30 dev and test answerable questions and 14 dev and test banking-adjacent negatives (best-cosine scores, vector mode):
 
 | MIN_VECTOR_SCORE | answerable questions falsely refused (of 30) | ...of which test (of 15) | hard negatives let through to the LLM (of 14) |
 |---|---|---|---|
@@ -255,29 +230,22 @@ Quote-verified grounding was adopted as a fail-closed safety check: an answer wh
 | 0.720 | 4 | 2 | 0 |
 | 0.750 | 7 | 4 | 0 |
 
-The usable window is about 0.02 wide, and the held-out set showed that real questions can fall under it: 2 of 15 independent answerable questions were falsely refused at 0.693
-(the held-out cosine scores were not recomputed here to keep that set untouched). Negatives that slip past the gate are still caught by the model's `INSUFFICIENT_EVIDENCE` answer
-and the quote check, but that second line of defence is a 4B model.
+The usable window is only about 0.02 wide, and the held-out set showed that real questions can fall under it. 2 of 15 independent answerable questions were falsely refused at 0.693. I didn't recompute the held-out cosine scores, to keep that set untouched. Negatives that slip past the gate are still caught by the model's `INSUFFICIENT_EVIDENCE` answer and the quote check, but that second line of defence is a 4B model.
 
 ### Ragas (faithfulness and answer relevancy)
 
-[eval/ragas_eval.py](eval/ragas_eval.py) scored the **28 answered dev/test answers** (2 were refused and not scored) with Ragas 0.4.4. The judge model is configurable
-(`--judge-model` / `RAGAS_JUDGE_MODEL`); the run below used the default, which is the **same 4B model that wrote the answers**.
+[eval/ragas_eval.py](eval/ragas_eval.py) scored the **28 answered dev and test answers** with Ragas 0.4.4 (2 were refused and not scored). The judge model is configurable (`--judge-model` or `RAGAS_JUDGE_MODEL`). The run below used the default, which is the **same 4B model that wrote the answers**.
 
 | Metric | Mean | dev (n=15) | test (n=13) |
 |---|---|---|---|
 | Faithfulness | **0.82** | 0.80 | 0.85 |
 | Answer relevancy | **0.89** | 0.90 | 0.89 |
 
-**This is not proof of faithfulness.** A 4B model judging its own output is noisy and probably lenient. Scoring the same answers twice gave a mean absolute difference of 0.03 (faithfulness),
-which measures repeatability, not accuracy. Ragas only sees chunk *text*, not the section heading, so correct answers can be marked unfaithful: for t12 ("what do we call the employee who relies on a model's
-results?") the correct answer "model user" scored **0.00** because the term appears only in the heading, and the list-heavy d13 scored 0.29. Use these numbers as a rough sanity signal and run
-`--judge-model` with a stronger model for a firmer one. The citation and quote checks above, not Ragas, are the project's grounding mechanism.
+**This is not proof of faithfulness.** A 4B model judging its own output is noisy and probably lenient. Scoring the same answers twice gave a mean absolute difference of 0.03 in faithfulness, which measures repeatability and not accuracy. Ragas also only sees chunk *text*, not the section heading, so correct answers can be marked unfaithful. For t12 ("what do we call the employee who relies on a model's results?") the correct answer "model user" scored **0.00**, because the term only appears in the heading. The list-heavy d13 scored 0.29. Treat these numbers as a rough sanity check and run `--judge-model` with a stronger model for a firmer one. The citation and quote checks above, not Ragas, are the project's grounding mechanism.
 
 ## Documents and versions
 
-Fetched on 2026-12-18 from the official sites (Government of Canada material; the downloaded copies are **not committed**, run `scripts/fetch_docs.py`). The synthetic
-internal policy is original demo text and is committed.
+Fetched on 2026-12-18 from the official sites. This is Government of Canada material, so the downloaded copies are **not committed**. Run `scripts/fetch_docs.py` to get them. The synthetic internal policy is original demo text and is committed.
 
 | doc_id | Title | Pinned version | Source |
 |---|---|---|---|
@@ -286,28 +254,24 @@ internal policy is original demo text and is committed.
 | FINTRAC Risk Assessment | Risk assessment guidance | 2021-01-04 | https://fintrac-canafe.canada.ca/guidance-directives/compliance-conformite/rba/rba-eng |
 | FINTRAC STR | Reporting suspicious transactions to FINTRAC | 2025-05-22 | https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/str-dod/str-dod-eng |
 | FINTRAC LCTR | Reporting large cash transactions to FINTRAC | 2024-01-19 | https://fintrac-canafe.canada.ca/guidance-directives/transaction-operation/lctr-doie/lctr-doie-eng |
-| SYN-INT-001 | Synthetic internal policy (fictional; `compliance-only`) | 1 | `data/raw/synthetic_internal_policy.md` |
+| SYN-INT-001 | Synthetic internal policy (fictional, `compliance-only`) | 1 | `data/raw/synthetic_internal_policy.md` |
 
 ## Limitations
 
-- **E-23 version.** The pinned Guideline E-23 is the 2027 revision, which **takes effect on 2027-05-01**. The **2017** guideline (*Enterprise-Wide Model Risk Management for Deposit-Taking Institutions*)
-  **is still the one in force today** and is not included. Answers describe the 2027 text, not current legal obligations.
-- **Pinned, possibly stale sources.** FINTRAC pages change; the pinned "Date Modified" values are in `manifest.json` and `fetch_docs.py` warns if a live page differs.
-  A secondary source mentioned 2026 amendments to FINTRAC's compliance-program requirements that are not in the copy I fetched; I did not use them.
-- **RBAC is simulated.** Role-based access is a clearance tag on documents that are all public, plus one synthetic internal policy written for the demo. There is no authentication, no real
-  entitlement system and no network isolation; roles are a command-line argument. It demonstrates filtering *before* ranking, not security.
-- **The quote check is not entailment.** A quote is accepted if its verbatim prefix (at least 25 characters and at least 70% of what the model wrote) occurs in the cited chunk. That shows the cited
-  passage contains that text, not that the answer follows from it. It is loosened from "whole quote exactly" because the 4B model often copies correctly and then drifts at the end.
-- **A quote-check artifact caused false refusals (fixed after the held-out run).** The 4B model sometimes pads a correct, fully verbatim quote with literal `\n` characters until its length cap; the padding pushed the verbatim part below the 70% share and the answer was refused (seen reproducibly on the escalation question for the compliance-officer role).
-  The fix, labelled **post-held-out** (commit `454fc49`), strips literal `\n`/`\r`/`\t` sequences from the quote before verification; the 25-character minimum and the 70% share are unchanged. It was found after the one-shot held-out run, so **the held-out table above is the pre-fix result and was not re-run**. Re-running dev/test end to end (`eval/results_postfix.md`) answered one more dev question (14/15 -> 15/15 answered, 13/15 -> 14/15 cited and verified) and the compliance-officer escalation question; retrieval and every other end-to-end number were unchanged. The dev/test end-to-end tables in this README are the pre-fix numbers (`eval/results.md`).
-- **Weak paraphrase retrieval.** Reworded questions are much harder than questions using the documents' terms in every system tested (held-out paraphrase hit@1: 2/8 for vector).
-- **False refusals from the cosine gate.** The gate's usable window is about 0.02 wide; legitimate questions are sometimes refused (see the threshold table). It is a trade-off, not a solved problem.
-- **Small evaluation sets.** 15 questions per split. One question changes hit@5 by 0.07; differences between systems are mostly within noise.
-- **Questions were not reviewed by a compliance professional.** Dev and test questions were written during development, with the documents in view. Five held-out questions were also written during development; ten were written separately from the code and the retrieval system, and were run once. None were written by a compliance professional, and the expected sections were not reviewed by one.
-- **Run-to-run variation.** Even at temperature 0, local runs vary slightly (the same restricted question was answered in one run and refused on a quote check in another).
-- **Role-restricted question labels.** Some restricted-policy questions can legitimately be answered from public text (E-23 on model review frequency); "answered for analyst" is then not a leak. The leak metric (restricted text in a non-compliance context) was 0 in every run.
-- **No claim of zero hallucinations.** The mechanisms (retrieval gate, citations, quote check, refusal) reduce unsupported answers; they do not eliminate them.
-- **Not tested:** other languages (the sources are English only), exact-identifier lookups where BM25 might matter more, large corpora, concurrent use, latency under load.
+- **E-23 version.** The pinned Guideline E-23 is the 2027 revision, which **takes effect on 2027-05-01**. The **2017** guideline (*Enterprise-Wide Model Risk Management for Deposit-Taking Institutions*) is still the one in force today and isn't included. Answers describe the 2027 text, not current legal obligations.
+- **Pinned, possibly stale sources.** FINTRAC pages change. The pinned "Date Modified" values are in `manifest.json` and `fetch_docs.py` warns if a live page differs. A secondary source mentioned 2026 amendments to FINTRAC's compliance-program requirements that aren't in the copy I fetched, and I didn't use them.
+- **RBAC is simulated.** Role-based access is a clearance tag on documents that are all public, plus one synthetic internal policy written for the demo. There's no authentication, no real entitlement system and no network isolation, and roles are a command-line argument. It demonstrates filtering *before* ranking. It isn't security.
+- **The quote check is not entailment.** A quote is accepted if its verbatim prefix (at least 25 characters and at least 70% of what the model wrote) occurs in the cited chunk. That shows the cited passage contains that text. It doesn't show that the answer follows from it. I loosened it from "whole quote exactly" because the 4B model often copies correctly and then drifts at the end.
+- **A quote-check bug caused false refusals (fixed after the held-out run).** The 4B model sometimes pads a correct, fully verbatim quote with literal `\n` characters until it hits its length cap. The padding pushed the verbatim part below the 70% share and the answer was refused. This happened every time on the escalation question for the compliance-officer role.
+  The fix is labelled **post-held-out** (commit `454fc49`). It strips literal `\n`, `\r` and `\t` sequences from the quote before verification, and the 25-character minimum and the 70% share are unchanged. I found the bug after the one-shot held-out run, so **the held-out table above is the pre-fix result and wasn't re-run**. Re-running dev and test end to end (`eval/results_postfix.md`) answered one more dev question (14/15 -> 15/15 answered, 13/15 -> 14/15 cited and verified) and the compliance-officer escalation question. Retrieval and every other end-to-end number were unchanged. The dev and test end-to-end tables in this README are the pre-fix numbers (`eval/results.md`).
+- **Weak paraphrase retrieval.** In every system I tested, reworded questions are much harder than questions that use the documents' terms (held-out paraphrase hit@1: 2/8 for vector).
+- **False refusals from the cosine gate.** The usable window is about 0.02 wide, so legitimate questions are sometimes refused (see the threshold table). It's a trade-off, not a solved problem.
+- **Small evaluation sets.** There are 15 questions per split, and one question changes hit@5 by 0.07. Most differences between systems are within noise.
+- **Questions were not reviewed by a compliance professional.** Dev and test questions were written during development, with the documents in view. Five held-out questions were also written during development, and ten were written separately from the code and the retrieval system and run once. None were written by a compliance professional, and the expected sections weren't reviewed by one.
+- **Run-to-run variation.** Even at temperature 0, local runs vary slightly. The same restricted question was answered in one run and refused on a quote check in another.
+- **Role-restricted question labels.** Some restricted-policy questions can legitimately be answered from public text (E-23 on model review frequency), so "answered for analyst" isn't always a leak. The leak metric (restricted text in a non-compliance role's context) was 0 in every run.
+- **No claim of zero hallucinations.** The retrieval gate, citations, quote check and refusal reduce unsupported answers. They don't eliminate them.
+- **Not tested:** other languages (the sources are English only), exact-identifier lookups where BM25 might matter more, large corpora, concurrent use, and latency under load.
 
 ## Setup and reproduction
 
@@ -319,26 +283,25 @@ ollama pull nomic-embed-text
 ollama pull qwen3:4b-instruct
 uv run python scripts/fetch_docs.py   # downloads the pinned OSFI/FINTRAC documents into data/raw/ (git-ignored)
 uv run copilot-ingest                 # chunks + embeddings -> data/index/ (git-ignored), prints chunks per document
-uv run copilot --role analyst         # roles: customer-service | analyst | compliance-officer ; --mode vector|bm25|hybrid
+uv run copilot --role analyst         # roles: customer-service | analyst | compliance-officer, --mode vector|bm25|hybrid
 ```
 
 Try the role filter: ask `How quickly must an analyst escalate a suspected money laundering transaction internally?` as `analyst` (refused) and as `compliance-officer` (answered from the synthetic policy).
 
-Evaluation (each LLM-backed run takes several minutes on a laptop):
+Evaluation (each run that calls the LLM takes several minutes on a laptop):
 
 ```bash
 uv run python eval/run_eval.py --tune                                             # dev-only: choose MIN_VECTOR_SCORE
 uv run python eval/run_eval.py --systems bm25,vector,hybrid,hybrid-wrrf --e2e-system vector --grounding quote   # -> eval/results.md
 uv run python eval/experiments.py --systems vector,hybrid-wrrf,vector+rerank --out my_experiment                  # retrieval-only variants
 uv run python eval/ragas_eval.py --split all --repeat 2                           # needs --extra eval -> eval/ragas_results.md
-uv run python eval/run_heldout.py --confirm-final                                 # ONE-SHOT; already used (eval/.heldout_used)
+uv run python eval/run_heldout.py --confirm-final                                 # ONE-SHOT, already used (eval/.heldout_used)
 ```
 
 The held-out run refuses to execute twice. To evaluate on genuinely new data, write a new held-out file rather than deleting the lock.
 `docs/smoke_test.py` runs a small question x role x mode matrix and writes `docs/smoke_test_output*.md`.
 
-Privacy: `audit.log` and `data/index/` are git-ignored; queries are scrubbed (SIN and card numbers need a valid Luhn checksum) before they are logged or sent to the model.
-Regex redaction does not catch names or addresses.
+Privacy: `audit.log` and `data/index/` are git-ignored. Queries are scrubbed (SIN and card numbers need a valid Luhn checksum) before they're logged or sent to the model. Regex redaction doesn't catch names or addresses.
 
 ## Repository layout
 
