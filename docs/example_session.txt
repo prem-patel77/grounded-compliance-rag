@@ -1,0 +1,38 @@
+$ uv run copilot --role analyst   # question: What is the 24-hour rule for large cash transactions?
+role=analyst mode=vector chunks=551  (Ctrl+C to quit)
+Ask: 
+The 24-hour rule requires submitting a Large Cash Transaction Report when two or more cash transactions of $10,000 or more are received within a consecutive 24-hour period, involving the same person or entity, a third party, or the same beneficiary [S1].
+  [S1] FINTRAC LCTR (v2024-01-19), 3. When to submit a Large Cash Transaction Report > 24-hour rule
+Ask: 
+
+$ uv run copilot --role analyst   # question: How do I file a GST return with the CRA?
+role=analyst mode=vector chunks=551  (Ctrl+C to quit)
+Ask: 
+I can't answer that from the indexed documents available to your role.
+Ask: 
+
+$ uv run copilot --role analyst   # question: How quickly must an analyst escalate a suspected money laundering transaction internally?
+role=analyst mode=vector chunks=551  (Ctrl+C to quit)
+Ask: 
+I can't answer that from the indexed documents available to your role.
+Ask: 
+
+$ uv run copilot --role compliance-officer   # question: How quickly must an analyst escalate a suspected money laundering transaction internally?
+role=compliance-officer mode=vector chunks=551  (Ctrl+C to quit)
+Ask: 
+I can't answer that from the indexed documents available to your role.
+Ask: 
+
+$ uv run copilot --role analyst   # question: How often does our internal policy require production models to be re-reviewed by the validation team?
+role=analyst mode=vector chunks=551  (Ctrl+C to quit)
+Ask: 
+I can't answer that from the indexed documents available to your role.
+Ask: 
+
+$ uv run copilot --role compliance-officer   # question: How often does our internal policy require production models to be re-reviewed by the validation team?
+role=compliance-officer mode=vector chunks=551  (Ctrl+C to quit)
+Ask: 
+The internal policy requires production models to be re-reviewed by the validation team at least annually, with high-risk models reviewed every six months [S1].
+  [S1] SYN-INT-001 (v1), 2. Model inventory review
+Ask: 
+

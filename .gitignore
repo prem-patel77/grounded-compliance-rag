@@ -13,3 +13,12 @@ wheels/
 data/index/
 audit.log
 eval/.cache/
+
+# Government of Canada documents are downloaded with scripts/fetch_docs.py, not committed
+data/raw/*.pdf
+data/raw/*.html
+
+# eval caches, local logs and scratch outputs
+eval/.cache/
+eval/__pycache__/
+*.log
