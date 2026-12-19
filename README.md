@@ -108,7 +108,7 @@ section path of the expected document. Counts are `hits/questions (fraction)`.
 
 ### Held-out set (headline, run once)
 
-> **Post-held-out note:** the quote-check bug described under Limitations was found after this run and fixed in commit `a3434e5`. The numbers below are the pre-fix, one-shot results; the held-out set was not re-run and its lock is untouched.
+> **Post-held-out note:** the quote-check bug described under Limitations was found after this run and fixed in commit `3a134de`. The numbers below are the pre-fix, one-shot results; the held-out set was not re-run and its lock is untouched.
 
 15 answerable questions plus 10 banking-adjacent questions the documents do not answer. 5 answerable questions were written during development and
 **10 were written separately from the code and the retrieval system** (labelled `independent`; per-question source labels are in
@@ -299,7 +299,7 @@ internal policy is original demo text and is committed.
 - **The quote check is not entailment.** A quote is accepted if its verbatim prefix (at least 25 characters and at least 70% of what the model wrote) occurs in the cited chunk. That shows the cited
   passage contains that text, not that the answer follows from it. It is loosened from "whole quote exactly" because the 4B model often copies correctly and then drifts at the end.
 - **A quote-check artifact caused false refusals (fixed after the held-out run).** The 4B model sometimes pads a correct, fully verbatim quote with literal `\n` characters until its length cap; the padding pushed the verbatim part below the 70% share and the answer was refused (seen reproducibly on the escalation question for the compliance-officer role).
-  The fix, labelled **post-held-out** (commit `a3434e5`), strips literal `\n`/`\r`/`\t` sequences from the quote before verification; the 25-character minimum and the 70% share are unchanged. It was found after the one-shot held-out run, so **the held-out table above is the pre-fix result and was not re-run**. Re-running dev/test end to end (`eval/results_postfix.md`) answered one more dev question (14/15 -> 15/15 answered, 13/15 -> 14/15 cited and verified) and the compliance-officer escalation question; retrieval and every other end-to-end number were unchanged. The dev/test end-to-end tables in this README are the pre-fix numbers (`eval/results.md`).
+  The fix, labelled **post-held-out** (commit `3a134de`), strips literal `\n`/`\r`/`\t` sequences from the quote before verification; the 25-character minimum and the 70% share are unchanged. It was found after the one-shot held-out run, so **the held-out table above is the pre-fix result and was not re-run**. Re-running dev/test end to end (`eval/results_postfix.md`) answered one more dev question (14/15 -> 15/15 answered, 13/15 -> 14/15 cited and verified) and the compliance-officer escalation question; retrieval and every other end-to-end number were unchanged. The dev/test end-to-end tables in this README are the pre-fix numbers (`eval/results.md`).
 - **Weak paraphrase retrieval.** Reworded questions are much harder than questions using the documents' terms in every system tested (held-out paraphrase hit@1: 2/8 for vector).
 - **False refusals from the cosine gate.** The gate's usable window is about 0.02 wide; legitimate questions are sometimes refused (see the threshold table). It is a trade-off, not a solved problem.
 - **Small evaluation sets.** 15 questions per split. One question changes hit@5 by 0.07; differences between systems are mostly within noise.
