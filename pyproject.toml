@@ -19,6 +19,12 @@ dependencies = [
 copilot-ingest = "compliance_copilot.ingest:main"
 copilot = "compliance_copilot.cli:main"
 
+[project.optional-dependencies]
+eval = [
+    "langchain-ollama>=1.2.0",
+    "ragas>=0.4.4",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
