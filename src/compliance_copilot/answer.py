@@ -55,6 +55,7 @@ def verify_quote(quote: str, chunk_text: str) -> str | None:
     the longest prefix found in the chunk must be >= MIN_QUOTE_CHARS and >= MIN_VERBATIM_SHARE of the quote (the 4B model
     often copies a passage correctly and then drifts at the end; only the verbatim prefix is kept and shown).
     Text after an elision ("...") is ignored."""
+    quote = re.sub(r"\\[nrt]", " ", quote)   # post-held-out fix: the model pads quotes with literal "\n" / "\r" / "\t" sequences
     q = _norm(re.split(r"\.{3,}|\u2026", re.sub(r"\s*\[S\d+\]", "", quote))[0])
     body = _norm(chunk_text)
     if len(q) < MIN_QUOTE_CHARS:
