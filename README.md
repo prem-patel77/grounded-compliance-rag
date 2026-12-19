@@ -1,6 +1,6 @@
 # Grounded Compliance RAG
 
-A local RAG demo for **Canadian banking compliance questions**. It answers only from a small set of public documents: OSFI Guideline E-23 on model risk management and four FINTRAC guidance pages. Every answer cites the section and page it came from. The code checks that the quoted evidence really appears in that passage, and the system refuses when it can't back an answer up. Restricted documents are hidden from roles that shouldn't read them, and personal data is redacted from queries and logs. It all runs on one machine with Ollama (`nomic-embed-text` for embeddings, `qwen3:4b-instruct` for answers).
+A local RAG demo for **Canadian banking compliance questions**. It answers only from public regulatory documents: OSFI Guideline E-23 on model risk management and four FINTRAC guidance pages. Every answer cites the section and page it came from. The code checks that the quoted evidence really appears in that passage, and the system refuses when it can't back an answer up. Restricted documents are hidden from roles that shouldn't read them, and personal data is redacted from queries and logs. It all runs on one machine with Ollama (`nomic-embed-text` for embeddings, `qwen3:4b-instruct` for answers).
 
 > **This is a learning and portfolio project, not legal or compliance advice.** I don't claim it never hallucinates. See [Limitations](#limitations).
 
