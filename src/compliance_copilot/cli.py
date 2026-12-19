@@ -10,7 +10,7 @@ from .retrieve import Index
 def main():
     ap = argparse.ArgumentParser(description="Canadian Banking Compliance Copilot")
     ap.add_argument("--role", default="analyst", choices=list(config.ROLES))
-    ap.add_argument("--mode", default="hybrid", choices=["bm25", "vector", "hybrid"])
+    ap.add_argument("--mode", default=config.DEFAULT_MODE, choices=["bm25", "vector", "hybrid"])
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")

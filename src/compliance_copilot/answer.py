@@ -106,7 +106,7 @@ def _quoted(clean_q, hits):
                            "quote": q, "verified_text": v} for n, q, v in verified]}, None
 
 
-def answer(index: Index, question: str, role: str, mode: str = "hybrid", grounding: str = "quote", **search_opts) -> dict:
+def answer(index: Index, question: str, role: str, mode: str = config.DEFAULT_MODE, grounding: str = "quote", **search_opts) -> dict:
     clean_q, pii = scrub(question)
     # redaction placeholders like [SIN] are noise (and match BM25 tokens), so search without them
     hits = index.search(re.sub(r"\[[A-Z]+\]", " ", clean_q), role, mode=mode, **search_opts)

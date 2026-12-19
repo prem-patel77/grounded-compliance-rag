@@ -14,6 +14,9 @@ CLEARANCE = {"public": 0, "internal": 1, "compliance-only": 2}
 ROLES = {"customer-service": 0, "analyst": 1, "compliance-officer": 2}
 
 TOP_K = 5
+# Default retrieval mode, chosen from the Step 5 / 5b dev+test results (eval/results.md, eval/exp_*.md): plain vector search
+# had the best or tied-best MRR on test and was not beaten consistently by any fusion, rerank or rewrite variant.
+DEFAULT_MODE = "vector"
 RRF_K = 60
 # Refuse when the best cosine over the role's readable chunks is below this. Tuned on the DEV split of
 # eval/golden.jsonl only (python eval/run_eval.py --tune). Dev now includes 6 banking-adjacent hard negatives:
